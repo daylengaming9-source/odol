@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter For Dol</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#dceeff;
+    overflow:hidden;
+}
+
+/* HALAMAN 1 */
+
+.page1{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#dff3ff,#ffffff);
+    position:absolute;
+    transition:1s;
+}
+
+.envelope{
+    position:relative;
+    width:270px;
+    height:190px;
+    background:#ffffff;
+    border:6px solid #8eb6d9;
+    border-radius:12px;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.line1,.line2{
+    position:absolute;
+    width:190px;
+    height:6px;
+    background:#8eb6d9;
+    top:50%;
+    left:50%;
+}
+
+.line1{
+    transform:translate(-50%,-50%) rotate(40deg);
+}
+
+.line2{
+    transform:translate(-50%,-50%) rotate(-40deg);
+}
+
+/* LOVE */
+
+.heart{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:90px;
+    height:90px;
+    background:#9fd8ff;
+    transform:translate(-50%,-50%) rotate(-45deg);
+    animation:float 2s ease-in-out infinite;
+    z-index:2;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:90px;
+    height:90px;
+    background:#9fd8ff;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-45px;
+    left:0;
+}
+
+.heart::after{
+    left:45px;
+    top:0;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translate(-50%,-50%) rotate(-45deg);
+    }
+    50%{
+        transform:translate(-50%,-58%) rotate(-45deg);
+    }
+}
+
+/* LOADING */
+
+.loading{
+    position:absolute;
+    color:#6ea6d1;
+    font-size:22px;
+    font-weight:bold;
+    opacity:0;
+    transition:.4s;
+}
+
+.loading.show{
+    opacity:1;
+}
+
+/* HALAMAN 2 */
+
+.page2{
+    width:100%;
+    height:100vh;
+    background:linear-gradient(to bottom,#dff3ff,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 20px;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+    overflow-y:auto;
+}
+
+.page2.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.letter{
+    width:100%;
+    max-width:700px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    border:4px solid #c7e6ff;
+    animation:fadeUp 1s ease;
+    margin-bottom:40px;
+}
+
+@keyframes fadeUp{
+    from{
+        transform:translateY(40px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+.title{
+    text-align:center;
+    font-size:34px;
+    color:#6aa9d8;
+    margin-bottom:25px;
+}
+
+.text{
+    color:#5b6b7b;
+    line-height:2;
+    font-size:17px;
+    white-space:pre-line;
+}
+
+.sparkle{
+    text-align:center;
+    font-size:28px;
+    margin-top:25px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player{
+    margin-top:35px;
+    width:100%;
+    background:linear-gradient(to right,#9fd8ff,#ccecff);
+    border-radius:30px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.album{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.song-title{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+    text-align:center;
+}
+
+.artist{
+    text-align:center;
+    color:#eef8ff;
+    font-size:18px;
+    margin-top:5px;
+}
+
+.progress-area{
+    margin-top:20px;
+}
+
+.time{
+    display:flex;
+    justify-content:space-between;
+    color:white;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.progress-bar{
+    width:100%;
+    height:8px;
+    background:rgba(255,255,255,0.3);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:white;
+    border-radius:20px;
+}
+
+.controls{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.controls button{
+    border:none;
+    background:white;
+    color:#6aa9d8;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    font-size:26px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.controls button:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 1 -->
+
+<div class="page1" id="page1">
+
+    <div class="envelope" id="envelope">
+
+        <div class="line1"></div>
+        <div class="line2"></div>
+
+        <div class="heart" id="heart"></div>
+
+    </div>
+
+    <div class="loading" id="loading">
+        🤍 Loading...
+    </div>
+
+</div>
+
+<!-- HALAMAN 2 -->
+
+<div class="page2" id="page2">
+
+    <div class="letter">
+
+        <div class="title">
+            Untuk Dodol atau odol
+        </div>
+
+        <div class="text">
+“Dol, Gua cuma mau bilang kalau gua bangga banget sama lo. Mungkin selama ini lo jarang denger itu, atau bahkan lo sendiri suka ngerasa belum cukup baik. Tapi serius, cara lo tetap bertahan sampai sekarang itu bukan hal kecil. Banyak orang cuma lihat hasil akhirnya aja, tanpa tahu seberapa capeknya lo jalan sampai titik ini. Dan gua tahu, lo udah lewatin banyak hal yang gak selalu gampang.
+
+Kadang hidup emang bikin capek, bikin overthinking, bikin ngerasa pengen nyerah. Ada hari dimana semuanya terasa berat banget, sampai senyum aja rasanya susah. Tapi hebatnya, lo masih tetap jalan. Lo masih bangun, masih berusaha, masih kuat walaupun mungkin hati dan pikiran lagi berantakan. Itu bukti kalau lo sebenarnya sekuat itu, Dol.
+
+Jangan bandingin diri lo sama orang lain ya, Dodol. Setiap orang punya waktunya masing-masing. Ada yang berhasil lebih cepat, ada yang jalannya lebih panjang. Dan itu gak bikin perjuangan lo jadi kurang berarti. Semua proses yang lagi lo jalanin sekarang bakal ngebentuk lo jadi orang yang lebih kuat, lebih dewasa, dan lebih hebat nantinya.
+
+Kalau suatu hari lo capek, istirahat sebentar gak apa-apa. Nangis juga gak apa-apa. Tapi jangan sampai nyerah sama diri sendiri. Karena masih banyak hal baik yang nunggu lo di depan sana. Percaya deh, semua usaha kecil yang lo lakuin hari ini bakal ada hasilnya walaupun mungkin belum kelihatan sekarang.
+
+Gua bangga sama cara lo bertahan, bangga sama usaha lo, bangga sama hati lo yang masih tetap baik meskipun pernah kecewa berkali-kali. Dan gua harap lo juga bisa mulai bangga sama diri lo sendiri. Karena sejujurnya, gak semua orang bisa jadi sekuat lo.
+
+Semangat terus ya, Dol. Kalau dunia lagi jahat sama lo, jangan ikut jahat sama diri sendiri. Lo pantas bahagia, pantas dihargai, dan pantas dapetin semua hal baik yang lagi lo perjuangin. Jangan lupa, pelan-pelan juga tetap berarti. Yang penting lo gak berhenti jalan.
+
+Tetap jadi Dodol yang kuat, baik, dan selalu bikin orang lain nyaman ya. Gue percaya, suatu hari nanti lo bakal lihat ke belakang dan sadar kalau semua perjuangan ini gak sia-sia.” ✨🤍
+
+Sorry ya dol gua ga terlalu bisa ngerangkai kata - kata tapi satu hal yang harus lo tau bahwa lo itu keren 
+        </div>
+
+        <div class="sparkle">
+            ✨🤍✨
+        </div>
+
+        <!-- MUSIC PLAYER -->
+
+        <div class="music-player">
+
+            <!-- GANTI FOTO COVER -->
+            <img src="odol.jpg" class="album">
+
+            <div class="song-title">
+                SEMPURNA
+            </div>
+
+            <div class="artist">
+                Andra and the backbone
+            </div>
+
+            <div class="progress-area">
+
+                <div class="time">
+                    <span id="current">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+
+            </div>
+
+            <div class="controls">
+
+                <button id="play">
+                    ▶
+                </button>
+
+            </div>
+
+            <!-- GANTI LAGU -->
+            <audio id="audio" src="Sempurna Andra and The Backbone (KARAOKE AKUSTIK - ORIGINAL KEY) (mp3cut.net) (1).mp3"></audio>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* BUKA SURAT */
+
+const heart = document.getElementById("heart");
+const loading = document.getElementById("loading");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+heart.addEventListener("click",()=>{
+
+    document.getElementById("envelope").style.opacity="0";
+
+    loading.classList.add("show");
+
+    setTimeout(()=>{
+
+        page1.style.opacity="0";
+
+        setTimeout(()=>{
+            page1.style.display="none";
+            page2.classList.add("show");
+        },800);
+
+    },2500);
+
+});
+
+/* MUSIC PLAYER */
+
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const progress = document.getElementById("progress");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+
+let playing = false;
+
+playBtn.addEventListener("click",()=>{
+
+    if(!playing){
+        audio.play();
+        playBtn.innerHTML = "❚❚";
+        playing = true;
+    }else{
+        audio.pause();
+        playBtn.innerHTML = "▶";
+        playing = false;
+    }
+
+});
+
+audio.addEventListener("loadedmetadata",()=>{
+
+    duration.innerHTML = formatTime(audio.duration);
+
+});
+
+audio.addEventListener("timeupdate",()=>{
+
+    const percent = (audio.currentTime / audio.duration) * 100;
+
+    progress.style.width = percent + "%";
+
+    current.innerHTML = formatTime(audio.currentTime);
+
+});
+
+function formatTime(time){
+
+    let minutes = Math.floor(time / 60);
+    let seconds = Math.floor(time % 60);
+
+    if(seconds < 10){
+        seconds = "0" + seconds;
+    }
+
+    return minutes + ":" + seconds;
+}
+
+</script>
+
+</body>
+</html>
